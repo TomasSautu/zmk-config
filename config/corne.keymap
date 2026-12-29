@@ -8,16 +8,32 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/rgb.h>
+#include <dt-bindings/gpio/gpio.h>
 
 &led_strip {
     chain-length = <27>;
 };
 
 / {
+        right_encoder: encoder_right {
+                compatible = "alps,ec11";
+                a-gpios = <&pro_micro 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+                b-gpios = <&pro_micro 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+                steps = <80>;
+                status = "disabled";
+        };
+
+        sensors: sensors {
+                compatible = "zmk,keymap-sensors";
+                sensors = <&right_encoder>;
+                triggers-per-rotation = <20>;
+        };
+
         keymap {
                 compatible = "zmk,keymap";
 
                 default_layer {
+                        sensor-bindings = <&inc_dec_kp M_VOLU M_VOLD>;
 // -----------------------------------------------------------------------------------------
 // |  TAB |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U   |  I  |  O  |  P  | BSPC |
 // | CTRL |  A  |  S  |  D  |  F  |  G  |   |  H  |  J   |  K  |  L  |  ;  |  '   |
@@ -31,6 +47,7 @@
                         >;
                 };
                 lower_layer {
+                        sensor-bindings = <&inc_dec_kp M_VOLU M_VOLD>;
 // -----------------------------------------------------------------------------------------
 // |  TAB |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  | BSPC |
 // | BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |   | LFT | DWN |  UP | RGT |     |      |
@@ -45,6 +62,7 @@
                 };
 
                 raise_layer {
+                        sensor-bindings = <&inc_dec_kp M_VOLU M_VOLD>;
 // -----------------------------------------------------------------------------------------
 // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BSPC |
 // | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
